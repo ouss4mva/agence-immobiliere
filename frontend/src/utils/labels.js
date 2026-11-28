@@ -20,3 +20,21 @@ export const UNITES_PAR_DUREE = {
   COURT_TERME: ["NUIT", "SEMAINE"],
   LONG_TERME: ["MOIS"],
 };
+
+export const STATUTS_VENTE = [
+  { valeur: "DISPONIBLE", label: "Disponible" },
+  { valeur: "RESERVE", label: "Réservé" },
+  { valeur: "VENDU", label: "Vendu" },
+];
+
+export const STATUTS_RESERVATION = [
+  { valeur: "CONFIRMEE", label: "Confirmée" },
+  { valeur: "ANNULEE", label: "Annulée" },
+  { valeur: "TERMINEE", label: "Terminée" },
+];
+
+export const STATUTS_REUNION = [
+  { valeur: "CONFIRMEE", label: "Confirmée" },
+  { valeur: "ANNULEE", label: "Annulée" },
+  { valeur: "EFFECTUEE", label: "Effectuée" },
+];

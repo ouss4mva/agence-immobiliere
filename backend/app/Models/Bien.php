@@ -54,4 +54,14 @@ class Bien extends Model
     {
         return $q->where('statut', 'DISPONIBLE');
     }
+
+    public function reservations(): HasMany
+    {
+        return $this->hasMany(Reservation::class, 'bien_id');
+    }
+
+    public function reunions(): HasMany
+    {
+        return $this->hasMany(Reunion::class, 'bien_id');
+    }
 }

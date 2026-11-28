@@ -183,3 +183,30 @@ img { display: block; max-width: 100%; }
 .photo-actions button + button { border-left: 1px solid var(--bordure); }
 .photo-actions button:hover:not(:disabled) { background: var(--creme-fonce); }
 .photo-actions .danger { color: #b3261e; }
+
+/* ---------- Liste de recherche / détail d'un bien ---------- */
+.grille-biens { display: grid; grid-template-columns: repeat(auto-fill, minmax(227px, 1fr)); gap: 24px; margin-top: 20px; }
+.message-vide { color: var(--gris); padding: 24px 0; }
+
+.bien-detail { padding-top: 32px; padding-bottom: 72px; max-width: 760px; }
+.bien-detail-image { aspect-ratio: 16 / 9; border-radius: 24px; margin-bottom: 20px; }
+.bien-detail h1 { font-size: 1.6rem; font-weight: 700; letter-spacing: -0.01em; margin-top: 8px; }
+.bien-detail-sous-titre { color: var(--gris); margin-top: 4px; }
+.bien-detail-prix { font-size: 1.2rem; font-weight: 700; margin-top: 10px; }
+.bien-detail-infos { display: flex; flex-wrap: wrap; gap: 8px 16px; list-style: none; margin: 14px 0; color: var(--gris); font-size: 0.9rem; }
+.bien-detail-description { margin: 14px 0; line-height: 1.6; }
+.bien-detail-actions { display: grid; gap: 20px; margin-top: 24px; }
+.bien-detail-actions .auth-carte { max-width: none; padding: 24px; }
+.bien-detail-actions h2 { font-size: 1.05rem; font-weight: 600; margin-bottom: 4px; }
+
+/* ---------- Mon compte ---------- */
+.carte-compte { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px; margin-top: 12px; border: 1px solid var(--bordure); border-radius: 16px; background: var(--blanc); }
+.carte-compte p { color: var(--gris); font-size: 0.85rem; margin-top: 4px; }
+
+/* ---------- Tableaux admin (réservations / visites) ---------- */
+.table-admin { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 0.88rem; }
+.table-admin th, .table-admin td { text-align: left; padding: 12px; border-bottom: 1px solid var(--bordure); }
+.table-admin th { color: var(--gris); font-weight: 600; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; }
+.table-admin select { padding: 7px 10px; border: 1px solid var(--bordure); border-radius: 10px; background: var(--blanc); font-size: 0.85rem; font-weight: 600; }
+
+.onglets-admin { margin-top: 8px; }

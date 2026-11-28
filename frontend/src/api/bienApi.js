@@ -1,7 +1,7 @@
 import axiosClient from "./axiosClient";
 
 // Transforme un bien de l'API Laravel en données pour BienCard
-const versCarte = (bien) => {
+export const versCarte = (bien) => {
   const photo = bien.photos?.find((p) => p.est_principale) ?? bien.photos?.[0];
   return {
     id: bien.id,
@@ -14,9 +14,13 @@ const versCarte = (bien) => {
   };
 };
 
-export const getBiensAccueil = (operation) =>
+export const getBiens = (filtres = {}) =>
   axiosClient
-    .get("/biens", { params: { type_operation: operation, par_page: 12 } })
+    .get("/biens", { params: filtres })
     .then((r) => (r.data.data ?? []).map(versCarte))
     .catch(() => []);
 
+export const getBiensAccueil = (operation) => getBiens({ type_operation: operation, par_page: 12 });
+
+// Détail complet d'un bien (pour la page bien)
+export const getBien = (id) => axiosClient.get(`/biens/${id}`).then((r) => r.data.data);
