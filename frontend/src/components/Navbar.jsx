@@ -10,6 +10,13 @@ const ONGLETS = [
   { label: "Acheter", to: "/biens?type_operation=VENTE",    operation: "VENTE" },
 ];
 
+const ONGLETS_ADMIN = [
+  { label: "Locations", to: "/admin/locations" },
+  { label: "Ventes", to: "/admin/ventes" },
+  { label: "Réservations", to: "/admin/reservations" },
+  { label: "Visites", to: "/admin/reunions" },
+];
+
 export default function Navbar() {
   const { pathname, search } = useLocation();
   const navigate = useNavigate();
@@ -55,6 +62,7 @@ export default function Navbar() {
               {user ? (
                 <>
                   <div className="menu-info">Connecté : {user.prenom} {user.nom}</div>
+                  <Link to="/mon-compte" onClick={fermerMenu}>Mon compte</Link>
                   {user.role === "ADMIN" && <Link to="/admin" onClick={fermerMenu}>Espace agence</Link>}
                   <div className="menu-separateur" />
                   <button type="button" onClick={sortir}>Déconnexion</button>
@@ -71,6 +79,14 @@ export default function Navbar() {
       </div>
 
             {!pageAdmin && <BarreRecherche />}
+
+      {pageAdmin && (
+        <nav className="onglets onglets-admin">
+          {ONGLETS_ADMIN.map((o) => (
+            <Link key={o.to} to={o.to} className={`onglet${pathname === o.to ? " actif" : ""}`}>{o.label}</Link>
+          ))}
+        </nav>
+      )}
     </header>
   );
 }

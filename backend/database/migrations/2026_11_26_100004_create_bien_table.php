@@ -34,13 +34,17 @@ return new class extends Migration
             $table->index(['type_operation', 'statut']);
         });
 
-        // Cohérence vente / location (MySQL 8.0.16+)
-        DB::statement('ALTER TABLE bien ADD CONSTRAINT chk_bien_prix CHECK (prix > 0)');
-        DB::statement("ALTER TABLE bien ADD CONSTRAINT chk_bien_operation CHECK (
-            (type_operation = 'VENTE' AND duree_location IS NULL AND unite_prix IS NULL)
-            OR
-            (type_operation = 'LOCATION' AND duree_location IS NOT NULL AND unite_prix IS NOT NULL)
-        )");
+        // Cohérence vente / location (MySQL 8.0.16+ / PostgreSQL) : ALTER ... ADD CONSTRAINT CHECK
+        // n'est pas supporté par SQLite, utilisé en développement. La même règle est déjà
+        // appliquée côté application (BienLocationRequest / BienVenteRequest et les contrôleurs).
+        if (DB::connection()->getDriverName() !== 'sqlite') {
+            DB::statement('ALTER TABLE bien ADD CONSTRAINT chk_bien_prix CHECK (prix > 0)');
+            DB::statement("ALTER TABLE bien ADD CONSTRAINT chk_bien_operation CHECK (
+                (type_operation = 'VENTE' AND duree_location IS NULL AND unite_prix IS NULL)
+                OR
+                (type_operation = 'LOCATION' AND duree_location IS NOT NULL AND unite_prix IS NOT NULL)
+            )");
+        }
     }
 
     public function down(): void

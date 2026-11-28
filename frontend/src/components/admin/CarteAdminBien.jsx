@@ -2,9 +2,9 @@ import { Link } from "react-router-dom";
 import { formatPrix } from "../../utils/formatPrix";
 import { DUREES, STATUTS_LOCATION } from "../../utils/labels";
 
-export default function CarteAdminBien({ bien, onStatut, onSupprimer }) {
+export default function CarteAdminBien({ bien, onStatut, onSupprimer, basePath = "/admin/locations", statuts = STATUTS_LOCATION }) {
   const photo = bien.photos?.[0]; // la photo principale vient en premier
-  const lienModifier = `/admin/locations/${bien.id}/modifier`;
+  const lienModifier = `${basePath}/${bien.id}/modifier`;
   const duree = DUREES.find((d) => d.valeur === bien.duree_location)?.label;
 
   return (
@@ -26,7 +26,7 @@ export default function CarteAdminBien({ bien, onStatut, onSupprimer }) {
         value={bien.statut}
         onChange={(e) => onStatut(bien, e.target.value)}
       >
-        {STATUTS_LOCATION.map((s) => <option key={s.valeur} value={s.valeur}>{s.label}</option>)}
+        {statuts.map((s) => <option key={s.valeur} value={s.valeur}>{s.label}</option>)}
       </select>
 
       <div className="carte-admin-actions">

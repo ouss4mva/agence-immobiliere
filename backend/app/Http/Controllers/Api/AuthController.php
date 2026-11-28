@@ -22,6 +22,7 @@ class AuthController extends Controller
         $user = new User($donnees);                  // le rôle reste CLIENT (valeur par défaut)
         $user->accepte_conditions_at = now();
         $user->save();
+        $user->refresh(); // récupère le rôle CLIENT appliqué par défaut en base
 
         return response()->json([
             'user'  => new UserResource($user),

@@ -12,6 +12,7 @@ class DatabaseSeeder extends Seeder
             AdminSeeder::class,
             TypeBienSeeder::class,
             RegionVilleSeeder::class,
+            BienSeeder::class,
         ]);
     }
 }
