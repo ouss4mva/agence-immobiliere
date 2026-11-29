@@ -1,0 +1,10 @@
+Photos de démonstration
+-----------------------
+Ces photos viennent du jeu de données public « Houses Dataset »
+(Ehsan Ahmed et Mahmoud Moustafa, « House price estimation from visual and textual features », 2016),
+publié à l'adresse https://github.com/emanhamed/Houses-dataset.
+
+Il s'agit de maisons réelles (façade, cuisine, chambre, salle de bain).
+Ce jeu de données est destiné à la recherche : il convient pour un projet pédagogique ou une démonstration.
+Pour un site réel, remplacez ces images par les photos de vos propres biens
+(Espace agence > modifier un bien > Photos).

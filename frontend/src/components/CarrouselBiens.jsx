@@ -1,45 +1,47 @@
-import { useEffect, useRef, useState } from "react";
+import { useRef } from "react";
 import { Link } from "react-router-dom";
-import BienCard from "./BienCard";
-import { IconeChevronDroite, IconeChevronGauche, IconeFlecheDroite } from "./Icones";
+import Apparition from "./Apparition";
+import BienCard, { SqueletteCarte } from "./BienCard";
+import { IconeChevronDroite, IconeChevronGauche } from "./Icones";
 
-export default function CarrouselBiens({ titre, lien, biens }) {
+// Rangée de biens à faire défiler (flèches + glissement tactile)
+export default function CarrouselBiens({ titre, sousTitre, lien, biens, chargement = false, messageVide, ton = "neutre" }) {
   const piste = useRef(null);
-  const [peutReculer, setPeutReculer] = useState(false);
-  const [peutAvancer, setPeutAvancer] = useState(true);
-
-  const majFleches = () => {
-    const el = piste.current;
-    if (!el) return;
-    setPeutReculer(el.scrollLeft > 0);
-    setPeutAvancer(el.scrollLeft + el.clientWidth < el.scrollWidth - 1);
+  const defiler = (sens) => {
+    const piste_ = piste.current;
+    if (piste_) piste_.scrollBy({ left: sens * piste_.clientWidth * 0.85, behavior: "smooth" });
   };
 
-  useEffect(() => {
-    majFleches();
-    window.addEventListener("resize", majFleches);
-    return () => window.removeEventListener("resize", majFleches);
-  }, [biens]);
+  if (!chargement && biens.length === 0 && !messageVide) return null;
 
-  const defiler = (sens) =>
-    piste.current.scrollBy({ left: sens * piste.current.clientWidth * 0.8, behavior: "smooth" });
-    if (biens.length === 0) return null; // aucune donnée : aucune section
   return (
-    <section>
-      <div className="carrousel-entete">
-        <Link to={lien} className="carrousel-titre">
-          <h2>{titre}</h2>
-          <span className="fleche-lien"><IconeFlecheDroite /></span>
-        </Link>
+    <section className={`rangee rangee-${ton}`}>
+      <div className="container">
+        <Apparition className="rangee-entete">
+          <div>
+            <h2>{titre}</h2>
+            {sousTitre && <p>{sousTitre}</p>}
+          </div>
+          <div className="rangee-outils">
+            {lien && <Link to={lien} className="lien-fleche">Voir tout</Link>}
+            {biens.length > 3 && (
+              <div className="rangee-fleches">
+                <button type="button" className="bouton-rond" aria-label="Biens précédents" onClick={() => defiler(-1)}><IconeChevronGauche /></button>
+                <button type="button" className="bouton-rond" aria-label="Biens suivants" onClick={() => defiler(1)}><IconeChevronDroite /></button>
+              </div>
+            )}
+          </div>
+        </Apparition>
 
-        <div className="fleches">
-          <button type="button" className="fleche" aria-label="Précédent" disabled={!peutReculer} onClick={() => defiler(-1)}><IconeChevronGauche /></button>
-          <button type="button" className="fleche" aria-label="Suivant" disabled={!peutAvancer} onClick={() => defiler(1)}><IconeChevronDroite /></button>
-        </div>
-      </div>
-
-      <div className="piste" ref={piste} onScroll={majFleches}>
-        {biens.map((bien) => <BienCard key={bien.id} bien={bien} />)}
+        {!chargement && biens.length === 0 ? (
+          <p className="message-vide">{messageVide}</p>
+        ) : (
+          <div className="piste" ref={piste} tabIndex={0} aria-label={titre}>
+            {chargement
+              ? Array.from({ length: 4 }, (_, i) => <SqueletteCarte key={i} />)
+              : biens.map((b, i) => <BienCard key={b.id} bien={b} indice={i} />)}
+          </div>
+        )}
       </div>
     </section>
   );
