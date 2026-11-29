@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import ImageBien from "./ImageBien";
-import { IconeBain, IconeCoeur, IconeLit, IconePosition, IconeSurface } from "./Icones";
+import { IconeBain, IconeCoeur, IconeImage, IconeLit, IconePosition, IconeSurface } from "./Icones";
 import { formatMontant, libelleUnite } from "../utils/formatPrix";
 import { libelleOperation } from "../utils/biens";
 
@@ -15,6 +15,7 @@ export default function BienCard({ bien, indice = 0 }) {
       <Link to={lien} className="bien-carte-image" aria-label={`Voir ${bien.titre}`} tabIndex={-1}>
         <ImageBien src={bien.image} alt="" type={bien.type} graine={bien.id} />
         <span className={`pastille pastille-${bien.operation === "VENTE" ? "vente" : "location"}`}>{libelleOperation(bien.operation)}</span>
+        {bien.nbPhotos > 1 && <span className="pastille-photos"><IconeImage />{bien.nbPhotos}</span>}
         {bien.coupDeCoeur && (
           <span className="pastille pastille-coeur"><IconeCoeur /> Coup de cœur</span>
         )}

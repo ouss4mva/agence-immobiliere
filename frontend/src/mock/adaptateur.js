@@ -3,7 +3,7 @@
 // Activé uniquement avec VITE_MOCK=true (voir src/api/axiosClient.js).
 import { MOTS_DE_PASSE, construireBien, creerEtatInitial, regions, types, villes } from "./donnees";
 
-const CLE_STOCKAGE = "agence.demo.v3";
+const CLE_STOCKAGE = "agence.demo.v4";
 
 function chargerEtat() {
   try {

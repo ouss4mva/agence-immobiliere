@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { Link, Navigate, Route, Routes, useLocation } from "react-router-dom";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
+import FondAurore from "./components/FondAurore";
 import RouteAdmin from "./components/RouteAdmin";
 import AccueilPage from "./pages/AccueilPage";
 import BiensPage from "./pages/BiensPage";
@@ -19,7 +20,6 @@ import AdminReunionsPage from "./pages/admin/AdminReunionsPage";
 
 import { NOM_AGENCE, SLOGAN } from "./config";
 
-const MODE_DEMO = import.meta.env.VITE_MOCK === "true";
 
 // Remet la page en haut à chaque changement de page (sauf simple changement de filtres)
 function RetourEnHaut() {
@@ -49,6 +49,7 @@ export default function App() {
   return (
     <>
       <TitrePage />
+      <FondAurore />
       <RetourEnHaut />
       <Navbar />
       <div className="page" key={pathname}>
@@ -77,12 +78,7 @@ export default function App() {
         </Routes>
       </div>
       <Footer />
-      {MODE_DEMO && (
-        <div className="bandeau-demo" role="status">
-          Mode démo : données fictives.
-          <small> Admin : admin@agence.ma / Admin12345! · Client : demo@agence.ma / Demo12345!</small>
-        </div>
-      )}
+
     </>
   );
 }

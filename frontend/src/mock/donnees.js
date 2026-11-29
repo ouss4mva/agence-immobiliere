@@ -1,6 +1,7 @@
 // Données fictives du mode démo (VITE_MOCK=true). Elles suivent exactement les formats
 // renvoyés par l'API Laravel (BienResource, ReservationResource, UserResource...).
 // Les 10 premiers biens sont ceux de backend/database/seeders/BienSeeder.php.
+import { GALERIES } from "./galeries";
 
 const jour = (decalage) => {
   const d = new Date();
@@ -88,7 +89,7 @@ export const construireBien = (brut, id) => ({
   ville_id: idVille(brut.ville),
   type_bien: { id: idType(brut.type), libelle: brut.type },
   ville: { id: idVille(brut.ville), nom: brut.ville, region_id: villes.find((v) => v.nom === brut.ville).region_id },
-  photos: [], // aucune photo : l'application affiche une illustration du type de bien
+  photos: (GALERIES[id] ?? []).map((nom, i) => ({ id: id * 10 + i + 1, url: `/photos/${nom}.jpg`, est_principale: i === 0, ordre: i + 1 })),
 });
 
 const utilisateur = (id, role, civilite, prenom, nom, email, ville, telephone) => ({

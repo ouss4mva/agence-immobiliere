@@ -1,5 +1,6 @@
 import Logo from "./Logo";
-import IllustrationArche from "./IllustrationArche";
+import ArchePhoto from "./ArchePhoto";
+import { PHOTO_CONNEXION } from "../data/photos";
 import { IconeCheck } from "./Icones";
 
 // Panneau latéral des pages de connexion et d'inscription
@@ -11,7 +12,7 @@ export default function AuthVisuel({ titre, points }) {
         <h2>{titre}</h2>
         <ul>{points.map((p) => <li key={p}><IconeCheck />{p}</li>)}</ul>
       </div>
-      <IllustrationArche className="auth-visuel-arche" />
+      <ArchePhoto src={PHOTO_CONNEXION} className="auth-visuel-arche" />
     </aside>
   );
 }

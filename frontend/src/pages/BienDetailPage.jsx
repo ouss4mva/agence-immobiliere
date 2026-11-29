@@ -51,10 +51,10 @@ export default function BienDetailPage() {
   return <DetailBien key={charge.bien.id} bien={charge.bien} />;
 }
 
-// Sans photo, trois illustrations du type de bien remplacent la galerie
+// Sans photo, des photos réelles d'un bien du même type remplacent la galerie
 function Galerie({ photos: photosBien, titre, type, graine }) {
   const [index, setIndex] = useState(0);
-  const photos = photosBien.length ? photosBien : [0, 1, 2].map((i) => ({ id: `illustration-${i}`, url: null, variante: i }));
+  const photos = photosBien.length ? photosBien : [0, 1, 2, 3].map((i) => ({ id: `exemple-${i}`, url: null, variante: i }));
   const total = photos.length;
   const aller = (i) => setIndex((i + total) % total);
   const actuelle = photos[index];
@@ -67,8 +67,8 @@ function Galerie({ photos: photosBien, titre, type, graine }) {
   return (
     <div className="galerie" tabIndex={0} onKeyDown={clavier} aria-label={`Photos de ${titre}`}>
       <div className="galerie-principale">
-        <ImageBien src={actuelle?.url} alt={`${titre}, photo ${index + 1} sur ${Math.max(total, 1)}`} type={type} graine={graine + (actuelle?.variante ?? 0)} />
-        {!photosBien.length && <span className="galerie-note">Illustration : les photos de ce bien arrivent bientôt.</span>}
+        <ImageBien src={actuelle?.url} alt={`${titre}, photo ${index + 1} sur ${Math.max(total, 1)}`} type={type} graine={graine} variante={actuelle?.variante ?? 0} />
+        {!photosBien.length && <span className="galerie-note">Photos d’illustration : les photos de ce bien arrivent bientôt.</span>}
         {total > 1 && (
           <>
             <button type="button" className="bouton-rond galerie-fleche gauche" aria-label="Photo précédente" onClick={() => aller(index - 1)}><IconeChevronGauche /></button>
@@ -82,7 +82,7 @@ function Galerie({ photos: photosBien, titre, type, graine }) {
           {photos.map((p, i) => (
             <li key={p.id}>
               <button type="button" className={i === index ? "actif" : ""} aria-label={`Afficher la photo ${i + 1}`} aria-current={i === index} onClick={() => setIndex(i)}>
-                <ImageBien src={p.url} alt="" type={type} graine={graine + (p.variante ?? 0)} />
+                <ImageBien src={p.url} alt="" type={type} graine={graine} variante={p.variante ?? 0} />
               </button>
             </li>
           ))}

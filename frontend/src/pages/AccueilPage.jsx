@@ -5,7 +5,10 @@ import { getRegions, getTypesBien, getVilles } from "../api/referentielApi";
 import { useAuth } from "../context/AuthContext";
 import BarreRecherche from "../components/BarreRecherche";
 import CarrouselBiens from "../components/CarrouselBiens";
-import IllustrationArche from "../components/IllustrationArche";
+import ArchePhoto from "../components/ArchePhoto";
+import ImageBien from "../components/ImageBien";
+import { PHOTO_HERO } from "../data/photos";
+import { formatMontant, libelleUnite } from "../utils/formatPrix";
 import Apparition from "../components/Apparition";
 import BandeauDefilant from "../components/BandeauDefilant";
 import Compteur from "../components/Compteur";
@@ -44,6 +47,7 @@ export default function AccueilPage() {
     () => regions.map((r) => ({ ...r, villes: villes.filter((v) => v.region_id === r.id).map((v) => v.nom) })).filter((r) => r.villes.length),
     [regions, villes]
   );
+  const vedette = coupsDeCoeur[0];
   const chargement = donnees === null;
 
   return (
@@ -60,7 +64,19 @@ export default function AccueilPage() {
               {ASSURANCES.map((a) => <li key={a}><IconeCheck />{a}</li>)}
             </ul>
           </div>
-          <div className="hero-arche"><IllustrationArche /></div>
+          <div className="hero-arche">
+            <ArchePhoto src={PHOTO_HERO} alt="Villa méditerranéenne avec une porte en arche" parallaxe />
+            {vedette && (
+              <Link to={`/biens/${vedette.id}`} className="hero-carte-verre">
+                <span className="hero-carte-image"><ImageBien src={vedette.image} alt="" type={vedette.type} graine={vedette.id} /></span>
+                <span className="hero-carte-texte">
+                  <small>Coup de cœur</small>
+                  <strong>{vedette.titre}</strong>
+                  <span>{formatMontant(vedette.prix)} DH {libelleUnite(vedette.unite)}</span>
+                </span>
+              </Link>
+            )}
+          </div>
         </div>
       </section>
 

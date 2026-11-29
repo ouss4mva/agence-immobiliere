@@ -10,6 +10,7 @@ export const versCarte = (bien) => {
     unite: bien.unite_prix,
     surface: bien.surface_m2 ? Number(bien.surface_m2) : null,
     image: photo?.url,
+    nbPhotos: bien.photos?.length ?? 0,
     coupDeCoeur: Boolean(bien.est_vedette),
     operation: bien.type_operation,
     duree: bien.duree_location ?? null,
