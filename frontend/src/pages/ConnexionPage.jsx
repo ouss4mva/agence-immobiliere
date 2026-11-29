@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link, Navigate, useLocation } from "react-router-dom";
 import ChampFormulaire from "../components/ChampFormulaire";
+import AuthVisuel from "../components/AuthVisuel";
 import { useAuth } from "../context/AuthContext";
 import { extraireErreurs, messageErreur } from "../utils/erreurs";
 
@@ -42,25 +43,30 @@ export default function ConnexionPage() {
   };
 
   return (
-    <main className="container auth">
-            <Link to="/" className="logo auth-logo">agence</Link>
-      <div className="auth-carte">
-        <h1>Connexion</h1>
-        <p className="auth-sous-titre">Connectez-vous pour confirmer vos réunions et réservations.</p>
+    <main className="auth-ecran">
+      <AuthVisuel
+        titre="Retrouvez vos visites et vos réservations"
+        points={["Suivez chaque demande en temps réel", "Réservez vos dates en quelques clics", "Annulez ou modifiez en toute simplicité"]}
+      />
+      <div className="auth-formulaire">
+        <div className="auth-carte">
+          <h1>Connexion</h1>
+          <p className="auth-sous-titre">Connectez-vous pour planifier des visites et réserver vos locations.</p>
 
-        <form onSubmit={soumettre} noValidate>
-          <div className="auth-grille une-colonne">
-            <ChampFormulaire label="Email" nom="email" type="email" autoComplete="email" valeur={form.email} onChange={modifier} erreur={erreurs.email} />
-            <ChampFormulaire label="Mot de passe" nom="password" type="password" autoComplete="current-password" valeur={form.password} onChange={modifier} erreur={erreurs.password} />
-          </div>
+          <form onSubmit={soumettre} noValidate>
+            <div className="auth-grille une-colonne">
+              <ChampFormulaire label="Email" nom="email" type="email" autoComplete="email" valeur={form.email} onChange={modifier} erreur={erreurs.email} />
+              <ChampFormulaire label="Mot de passe" nom="password" type="password" autoComplete="current-password" valeur={form.password} onChange={modifier} erreur={erreurs.password} />
+            </div>
 
-          {erreurGlobale && <p className="alerte-erreur">{erreurGlobale}</p>}
-          <button type="submit" className="bouton-plein" disabled={envoi}>{envoi ? "Connexion…" : "Se connecter"}</button>
-        </form>
+            {erreurGlobale && <p className="alerte-erreur">{erreurGlobale}</p>}
+            <button type="submit" className="bouton-noir bouton-bloc" disabled={envoi}>{envoi ? "Connexion…" : "Se connecter"}</button>
+          </form>
 
-        <p className="auth-pied">
-          Pas encore de compte ? <Link to="/inscription" state={location.state}>Créer un compte</Link>
-        </p>
+          <p className="auth-pied">
+            Pas encore de compte ? <Link to="/inscription" state={location.state}>Créer un compte</Link>
+          </p>
+        </div>
       </div>
     </main>
   );

@@ -38,3 +38,16 @@ export const STATUTS_REUNION = [
   { valeur: "ANNULEE", label: "Annulée" },
   { valeur: "EFFECTUEE", label: "Effectuée" },
 ];
+
+// Libellés lisibles de tous les états (biens, réservations, visites)
+const LIBELLES_STATUT = {
+  DISPONIBLE: "Disponible",
+  RESERVE: "Réservé",
+  LOUE: "Loué",
+  VENDU: "Vendu",
+  CONFIRMEE: "Confirmée",
+  ANNULEE: "Annulée",
+  TERMINEE: "Terminée",
+  EFFECTUEE: "Effectuée",
+};
+export const libelleStatut = (statut) => LIBELLES_STATUT[statut] ?? statut;

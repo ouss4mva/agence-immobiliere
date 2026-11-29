@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, Navigate, useLocation } from "react-router-dom";
 import ChampFormulaire from "../components/ChampFormulaire";
+import AuthVisuel from "../components/AuthVisuel";
 import { useAuth } from "../context/AuthContext";
 import { getVilles } from "../api/referentielApi";
 import { extraireErreurs, messageErreur } from "../utils/erreurs";
@@ -87,11 +88,15 @@ export default function InscriptionPage() {
   );
 
   return (
-    <main className="container auth">
-      <Link to="/" className="logo auth-logo">agence</Link>
+    <main className="auth-ecran">
+      <AuthVisuel
+        titre="Un compte, toutes vos démarches"
+        points={["Demandez une visite à l’heure qui vous convient", "Réservez les locations en ligne", "Retrouvez tout votre historique au même endroit"]}
+      />
+      <div className="auth-formulaire">
       <div className="auth-carte large">
         <h1>Créer un compte</h1>
-        <p className="auth-sous-titre">Les champs marqués d'un * sont obligatoires.</p>
+        <p className="auth-sous-titre">Les champs marqués d’un * sont obligatoires.</p>
 
         <form onSubmit={soumettre} noValidate>
           <h2 className="auth-section">Identité</h2>
@@ -127,17 +132,18 @@ export default function InscriptionPage() {
 
           <label className="case">
             <input type="checkbox" name="accepte_conditions" checked={form.accepte_conditions} onChange={modifier} />
-            <span>J'accepte que mes données personnelles soient utilisées par l'agence pour gérer mes réunions et réservations. *</span>
+            <span>J’accepte que mes données personnelles soient utilisées par l’agence pour gérer mes visites et mes réservations. *</span>
           </label>
           {erreurs.accepte_conditions && <small className="champ-erreur">{erreurs.accepte_conditions}</small>}
 
           {erreurGlobale && <p className="alerte-erreur">{erreurGlobale}</p>}
-          <button type="submit" className="bouton-plein" disabled={envoi}>{envoi ? "Création…" : "Créer mon compte"}</button>
+          <button type="submit" className="bouton-noir bouton-bloc" disabled={envoi}>{envoi ? "Création…" : "Créer mon compte"}</button>
         </form>
 
         <p className="auth-pied">
           Déjà un compte ? <Link to="/connexion" state={location.state}>Se connecter</Link>
         </p>
+      </div>
       </div>
     </main>
   );
